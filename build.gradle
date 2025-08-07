@@ -1,0 +1,28 @@
+plugins {
+    id 'fabric-loom' version '1.6-SNAPSHOT'
+    id 'maven-publish'
+}
+
+group = 'com.yero'
+version = '0.0.1'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Fabric
+    modImplementation "net.fabricmc:fabric-loader:0.15.10"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.98.0+1.21.0"
+
+    // MySQL JDBC Driver
+    implementation 'com.mysql:mysql-connector-j:8.4.0'
+}
+
+loom {
+    splitEnvironmentSourceSets()
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+}
